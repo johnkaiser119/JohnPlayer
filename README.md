@@ -1,28 +1,61 @@
 # JohnPlayer
 
-오프라인 음성인식(Faster-Whisper) 및 로컬 다국어 번역(NLLB-200)을 지원하는 크로스플랫폼 데스크톱 비디오 플레이어입니다.
+macOS · Windows · Android를 지원하는 오프라인 로컬 비디오 플레이어 및 자막 번역기입니다.
 
-## 주요 기능
+## 최신 다운로드
 
-- **비디오 재생 & 자막 매칭**: `media_kit` 기반 로컬 영상 재생, 동일 파일명 외부 자막(`.srt`) 및 한국어 자막(`.ko.srt`) 자동 탐색·로드
-- **오프라인 자막 자동 번역**: 외국어 자막(영어/일본어)만 존재할 경우 로컬 NLLB-200 모델로 `.ko.srt` 자동 생성
-- **오프라인 음성인식(STT) 파이프라인**: 우측 상단 `🎤 STT` 버튼으로 `ffmpeg` 오디오 추출 → Faster-Whisper 음성인식 → NLLB-200 한국어 번역까지 원클릭 처리
-- **단독 실행 번들링**: 사이드카 스크립트(`stt_sidecar.py`, `translator_sidecar.py`) 앱 내부 포함 및 OS 표준 데이터 경로 자동 탐색 지원
+전체 릴리스 이력은 [Releases](https://github.com/johnkaiser119/JohnPlayer/releases) 페이지에서 확인할 수 있습니다.
 
-## 다운로드
+| 플랫폼 | 최신 버전 | 다운로드 파일 | 용량 | 릴리스 노트 |
+|---|---|---|---|---|
+| **macOS** (Apple Silicon / arm64) | `v0.1.0` | [JohnPlayer-v0.1.0-macos-arm64.dmg](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.1.0/JohnPlayer-v0.1.0-macos-arm64.dmg) | 44.0 MB | [v0.1.0](https://github.com/johnkaiser119/JohnPlayer/releases/tag/v0.1.0) |
+| **Windows** (x64 Portable) | `v0.1.0` | [JohnPlayer-v0.1.0-windows-x64.zip](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.1.0/JohnPlayer-v0.1.0-windows-x64.zip) | 33.3 MB | [v0.1.0](https://github.com/johnkaiser119/JohnPlayer/releases/tag/v0.1.0) |
+| **Android** (arm64-v8a) | `v0.3.0` | [JohnPlayer-v0.3.0-android-arm64.apk](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.3.0/JohnPlayer-v0.3.0-android-arm64.apk) | 52.9 MB | [v0.3.0](https://github.com/johnkaiser119/JohnPlayer/releases/tag/v0.3.0) |
 
-최신 버전은 [Releases](https://github.com/johnkaiser119/JohnPlayer/releases) 페이지에서 다운로드할 수 있습니다.
+## 플랫폼별 기능 지원 비교
 
-- **macOS (Apple Silicon / arm64)**: `JohnPlayer-v0.1.0-macos-arm64.dmg`
-- **Windows (x64 Portable)**: `JohnPlayer-v0.1.0-windows-x64.zip`
-- **무결성 검증**: `SHA256SUMS.txt`
+| 기능 | Desktop (`macOS` / `Windows` `v0.1.0`) | Android (`v0.3.0`) |
+|---|---|---|
+| 로컬 영상 재생 (`media_kit`) | 지원 | 지원 |
+| 동일 폴더 `.srt` / `.ko.srt` 자동 매칭 및 수동 로드 | 지원 | 지원 |
+| 자막 표시 설정 (싱크, 표시 전환 등) | 지원 | 지원 (+ 자막 크기 빠른 조절 `14pt~36pt`) |
+| 오프라인 자막 번역 | **NLLB-200** 로컬 사이드카 (자동 번역 지원) | **Google ML Kit 온디바이스 번역** (일·중·영 → 한 `.ko.srt`, 최초 언어팩 ~30 MB 다운로드 후 완전 오프라인 동작) |
+| 오프라인 음성인식 (STT) | **Faster-Whisper** (`🎤 STT` 원클릭) | 미지원 *(데스크톱 버전 사용)* |
+| 내장 자막 추출 (`ffmpeg`) | 지원 | 미지원 |
+| 플랫폼 전용 UX | 드래그 앤 드롭, 창 제어(항상 위/단축키) | 터치 컨트롤(단일 탭 토글, 좌/우 더블탭 ±10초, 화면 잠금, 가로 전체화면), 목록 스크롤바·당겨서 새로고침 |
 
-## 오프라인 STT · 번역 런타임 안내
+> **참고:** Android 버전은 온디바이스 STT(음성인식)를 지원하지 않습니다. 음성인식 기반 자막 생성이 필요한 경우 macOS / Windows 데스크톱 버전을 이용해 주세요.
+
+## 플랫폼별 설치 및 최초 실행 안내
+
+### macOS (Apple Silicon / arm64)
+1. `JohnPlayer-v0.1.0-macos-arm64.dmg`를 마운트한 뒤 `JohnPlayer.app`을 `Applications` 폴더로 복사합니다.
+2. Apple 공증(Notarization)이 적용되지 않은 로컬 빌드이므로 Gatekeeper 경고가 표시되면 아래 방법 중 하나로 허용 후 실행합니다.
+   - 터미널에서 `xattr -cr /Applications/JohnPlayer.app` 실행
+   - 또는 **시스템 설정 → 개인정보 보호 및 보안 → '확인 없이 열기'** 선택
+
+### Windows (x64 Portable)
+1. `JohnPlayer-v0.1.0-windows-x64.zip`의 압축을 원하는 폴더에 해제한 뒤 `JohnPlayer.exe`를 실행합니다.
+2. Windows Defender SmartScreen 경고가 표시되면 **'추가 정보' → '실행'**을 선택합니다.
+
+### Android (arm64-v8a 로컬 사이드로딩)
+1. `JohnPlayer-v0.3.0-android-arm64.apk`를 다운로드하여 설치합니다. *(최초 1회 '출처를 알 수 없는 앱 설치 허용' 필요)*
+2. 앱 최초 실행 시 표시되는 안내에 따라 **'모든 파일 접근 권한'**을 허용합니다. *(로컬 폴더 스캔 및 `.srt` / `.ko.srt` 자막 자동 매칭에 필수)*
+3. 온디바이스 자막 번역을 처음 사용할 때 언어팩 다운로드(언어당 약 30 MB)를 위해 1회 네트워크 연결이 필요하며, 다운로드 완료 후에는 완전 오프라인으로 동작합니다.
+
+## 데스크톱 오프라인 STT · 번역 런타임 안내
 
 - 기본 영상 재생 및 자막 보기는 추가 설치 없이 바로 동작합니다.
-- 오프라인 STT/번역 기능을 사용하려면 로컬 환경에 `Python (.venv)`, `ffmpeg`, `NLLB-200` 및 `Faster-Whisper` 모델이 필요하며, 앱 내 **자막 · 번역 설정** 화면에서 경로를 자동 탐색하거나 직접 지정할 수 있습니다.
+- 데스크톱에서 오프라인 STT/번역 기능을 사용하려면 로컬 환경에 `Python (.venv)`, `ffmpeg`, `NLLB-200` 및 `Faster-Whisper` 모델이 필요하며, 앱 내 **자막 · 번역 설정** 화면에서 경로를 자동 탐색하거나 직접 지정할 수 있습니다.
   - **macOS 기본 탐색 경로**: `~/Library/Application Support/JohnPlayer/`
   - **Windows 기본 탐색 경로**: `%LOCALAPPDATA%\JohnPlayer\`
+
+## 무결성 검증
+
+각 릴리스 페이지에 함께 제공되는 `SHA256SUMS.txt`로 다운로드 파일의 무결성을 검증할 수 있습니다.
+
+- `v0.1.0` (macOS / Windows): [SHA256SUMS.txt](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.1.0/SHA256SUMS.txt)
+- `v0.3.0` (Android): [SHA256SUMS.txt](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.3.0/SHA256SUMS.txt)
 
 ## 라이선스
 
