@@ -10,11 +10,11 @@ macOS · Windows · Android를 지원하는 오프라인 로컬 비디오 플레
 |---|---|---|---|---|
 | **macOS** (Apple Silicon / arm64) | `v0.1.0` | [JohnPlayer-v0.1.0-macos-arm64.dmg](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.1.0/JohnPlayer-v0.1.0-macos-arm64.dmg) | 44.0 MB | [v0.1.0](https://github.com/johnkaiser119/JohnPlayer/releases/tag/v0.1.0) |
 | **Windows** (x64 Portable) | `v0.1.0` | [JohnPlayer-v0.1.0-windows-x64.zip](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.1.0/JohnPlayer-v0.1.0-windows-x64.zip) | 33.3 MB | [v0.1.0](https://github.com/johnkaiser119/JohnPlayer/releases/tag/v0.1.0) |
-| **Android** (arm64-v8a) | `v0.3.3` | [JohnPlayer-v0.3.3-android-arm64.apk](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.3.3/JohnPlayer-v0.3.3-android-arm64.apk) | 53.3 MB | [v0.3.3](https://github.com/johnkaiser119/JohnPlayer/releases/tag/v0.3.3) |
+| **Android** (arm64-v8a) | `v0.3.4` | [JohnPlayer-v0.3.4-android-arm64.apk](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.3.4/JohnPlayer-v0.3.4-android-arm64.apk) | 53.6 MB | [v0.3.4](https://github.com/johnkaiser119/JohnPlayer/releases/tag/v0.3.4) |
 
 ## 플랫폼별 기능 지원 비교
 
-| 기능 | Desktop (`macOS` / `Windows` `v0.1.0`) | Android (`v0.3.3`) |
+| 기능 | Desktop (`macOS` / `Windows` `v0.1.0`) | Android (`v0.3.4`) |
 |---|---|---|
 | 로컬 영상 재생 (`media_kit`) | 지원 | 지원 (영상 이어보기 Resume Playback 포함) |
 | 동일 폴더 `.srt` / `.ko.srt` 자동 매칭 및 수동 로드 | 지원 | 지원 |
@@ -22,7 +22,7 @@ macOS · Windows · Android를 지원하는 오프라인 로컬 비디오 플레
 | 오프라인 자막 번역 | **NLLB-200** 로컬 사이드카 (자동 번역 지원) | **Google ML Kit 온디바이스 번역** (일·중·영 → 한 `.ko.srt` 및 내장 자막 실시간 온디바이스 번역·이중 자막·300문장 LRU 캐시, 최초 언어팩 ~30 MB 다운로드 후 완전 오프라인 동작) |
 | 오프라인 음성인식 (STT) | **Faster-Whisper** (`🎤 STT` 원클릭) | 미지원 *(데스크톱 버전 사용)* |
 | 내장 자막 지원 (`ffmpeg` / 트랙 선택) | 지원 (추출) | **MKV/MP4 내장 자막 트랙 선택·토글 및 실시간 온디바이스 번역** *(이미지 자막 안내)* |
-| 플랫폼 전용 UX | 드래그 앤 드롭, 창 제어(항상 위/단축키) | 태블릿 터치 제스처(단일 탭 토글, 좌/우 더블탭 ±10초, 가로 드래그 미세 탐색, 롱프레스 2배속, 좌/우 밝기·볼륨 스와이프, 28dp 데드존/12px 축 잠금, 화면 잠금, 가로 전체화면), Android 12+ 스플래시·Adaptive Icon·앱 내부 공용 로고(`JohnPlayerLogo`) 통일, 목록 스크롤바·당겨서 새로고침 |
+| 플랫폼 전용 UX | 드래그 앤 드롭, 창 제어(항상 위/단축키) | 태블릿 터치 제스처(단일 탭 토글, 좌/우 더블탭 ±10초, 가로 드래그·시크바 실시간 스크러빙 미리보기, 롱프레스 2배속, 좌/우 밝기·볼륨 스와이프, 28dp 데드존/12px 축 잠금, 화면 잠금, 가로 전체화면), 인앱 자동 업데이트(SHA-256 검증), Android 12+ 스플래시·Adaptive Icon·공용 로고 통일, 목록 스크롤바·당겨서 새로고침 |
 
 > **참고:** Android 버전은 온디바이스 STT(음성인식)를 지원하지 않습니다. 음성인식 기반 자막 생성이 필요한 경우 macOS / Windows 데스크톱 버전을 이용해 주세요.
 
@@ -39,7 +39,7 @@ macOS · Windows · Android를 지원하는 오프라인 로컬 비디오 플레
 2. Windows Defender SmartScreen 경고가 표시되면 **'추가 정보' → '실행'**을 선택합니다.
 
 ### Android (arm64-v8a 로컬 사이드로딩)
-1. `JohnPlayer-v0.3.3-android-arm64.apk`를 다운로드하여 설치합니다. *(최초 1회 '출처를 알 수 없는 앱 설치 허용' 필요)*
+1. `JohnPlayer-v0.3.4-android-arm64.apk`를 다운로드하여 설치합니다. *(최초 1회 '출처를 알 수 없는 앱 설치 허용' 필요)*
 2. 앱 최초 실행 시 표시되는 안내에 따라 **'모든 파일 접근 권한'**을 허용합니다. *(로컬 폴더 스캔 및 `.srt` / `.ko.srt` 자막 자동 매칭에 필수)*
 3. 온디바이스 자막 번역을 처음 사용할 때 언어팩 다운로드(언어당 약 30 MB)를 위해 1회 네트워크 연결이 필요하며, 다운로드 완료 후에는 완전 오프라인으로 동작합니다.
 
@@ -55,7 +55,7 @@ macOS · Windows · Android를 지원하는 오프라인 로컬 비디오 플레
 각 릴리스 페이지에 함께 제공되는 `SHA256SUMS.txt`로 다운로드 파일의 무결성을 검증할 수 있습니다.
 
 - `v0.1.0` (macOS / Windows): [SHA256SUMS.txt](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.1.0/SHA256SUMS.txt)
-- `v0.3.3` (Android): [SHA256SUMS.txt](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.3.3/SHA256SUMS.txt)
+- `v0.3.4` (Android): [SHA256SUMS.txt](https://github.com/johnkaiser119/JohnPlayer/releases/download/v0.3.4/SHA256SUMS.txt)
 
 ## 라이선스
 
